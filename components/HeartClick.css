@@ -1,0 +1,28 @@
+.heart {
+  z-index: 20;
+  position: absolute;
+  font-size: 24px;
+  transform: translate(-50%, -50%);
+  animation: floatUp 1s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120%) scale(1.6);
+  }
+}
+
+.hint {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  color: #cbd5f5;
+  font-family: sans-serif;
+}
