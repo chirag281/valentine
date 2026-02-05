@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-const START_DATE = new Date("2025-02-14T00:00:00");
+const START_DATE = new Date("2025-04-13T21:00:00");
 
 type ElapsedTime = {
   days: number;
@@ -45,7 +45,7 @@ const RomanticElapsedTimer: React.FC = () => {
         ))}
       </div>
 
-      <p style={styles.message}>Loving you more every second 🫸🩷</p>
+      <p style={styles.message}>Loving you more and more every second 🫸🩷</p>
     </div>
   );
 };

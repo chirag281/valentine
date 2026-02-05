@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 interface LoveLetterProps {
   onNext: () => void;
@@ -9,6 +9,11 @@ interface LoveLetterProps {
 
 export default function LoveLetter({ onNext }: LoveLetterProps) {
   const [opacity, setOpacity] = useState(0);
+  const audioElement = useRef<HTMLAudioElement>(null);
+  const playMusic = () => {
+    if (audioElement.current !== null && audioElement.current.paused)
+      audioElement.current.play();
+  };
   return (
     <div className="flex flex-col items-center justify-center gap-8 max-w-2xl w-full">
       <img
@@ -50,7 +55,7 @@ export default function LoveLetter({ onNext }: LoveLetterProps) {
             <button
               className="text-3xl font-serif bg-[#8b4513] p-2"
               style={{ color: "#f5e6d3" }}
-              onClick={() => setOpacity(100)}
+              onClick={() => { setOpacity(100); playMusic(); }}
             >
               Bless Me
             </button>
@@ -74,39 +79,39 @@ export default function LoveLetter({ onNext }: LoveLetterProps) {
 
             {/* Letter content - Vintage handwriting style */}
             <div
-              className="space-y-8 leading-relaxed"
+              className="space-y-8 leading-relaxed font-serif"
               style={{
                 color: "#5a3a25",
-                fontFamily: "Georgia, serif",
                 fontSize: "1.05rem",
               }}
             >
-              <p className="italic">Dearest,</p>
+              <p className="italic">My Dear Pragukieeee,</p>
 
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                Thankyou for choosing me as your valentine my pretty lady. 
+                I'm so blessed and so grateful kanchu.
+                 This is our first valentine and it's so special to us. 
+                 It's like we were waiting for it , forever. 
               </p>
 
               <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse
-                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                cupidatat non proident, sunt in culpa qui officia deserunt
-                mollit anim id est laborum.
+                The day you entered my life is like life got love filter . 
+                Your smiles and giggles go completely crazy. 
+                You are the garden full of tulips roses and beautiful scent and 
+                I'm just a bee enjoying the presence in your world.
               </p>
 
               <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-                accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
-                quae ab illo inventore veritatis et quasi architecto beatae
-                vitae dicta sunt explicabo.
+                 I'm so thankful to you, you finally said YESSSSSSSSS.
+                  You're the most pretty and kind personality out there.
+                  I love you soooooo sooooooo sooooooo muchhhh beautiful.
+                Thankyou for giving me a new life .
               </p>
 
               <p>
-                Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit
-                aut fugit, sed quia consequuntur magni dolores eos qui ratione
-                voluptatem sequi nesciunt.
+                You just keep slaying me with your charm and aura. 
+                Your godly presence and artistic breath keeps giving me goosebumps.
+                 Please be happy forever baby and keep loving me like this babygirl.
               </p>
 
               <div
@@ -115,12 +120,13 @@ export default function LoveLetter({ onNext }: LoveLetterProps) {
               >
                 <p className="italic">
                   With all my heart and eternal affection,
+                  Ma timilayi maya garchuuu .
                 </p>
                 <p
                   className="text-xl font-serif mt-4"
                   style={{ color: "#8b4513" }}
                 >
-                  Your Most Devoted Valentine
+                  Your Dumbo and Forever Valentine
                 </p>
                 <p className="text-3xl mt-4">💕</p>
               </div>
@@ -148,6 +154,18 @@ export default function LoveLetter({ onNext }: LoveLetterProps) {
       >
         Next 🌹
       </Button>
+      {/* Audio player - hidden but functional */}
+      <audio
+        loop
+        className="hidden"
+        onPlay={() => console.log("[v0] Music playing")}
+        ref={audioElement}
+      >
+        <source
+          src="/song.mp3"
+          type="audio/mpeg"
+        />
+      </audio>
     </div>
   );
 }

@@ -78,14 +78,14 @@ export default function FlowersAndVideo() {
           <img
             src="/romantic-photo-1.jpg"
             alt="Romantic flowers in candlelight"
-            className="w-full h-64 md:h-80 object-cover"
+            className="w-full object-fit"
           />
         </div>
         <div className="rounded-xl overflow-hidden shadow-2xl transform hover:scale-105 transition-transform duration-300">
           <img
             src="/romantic-photo-2.jpg"
             alt="Sunset bouquet of flowers"
-            className="w-full h-64 md:h-80 object-cover"
+            className="w-full object-fit"
           />
         </div>
       </div>
@@ -97,7 +97,7 @@ export default function FlowersAndVideo() {
         </p>
         <div className="bg-white p-6 rounded-lg shadow-lg inline-block">
           <img
-            src="/qr-code.jpg"
+            src="/qr-code.png"
             alt="QR code to share"
             className="w-48 h-48 md:w-56 md:h-56"
           />
@@ -129,7 +129,7 @@ export default function FlowersAndVideo() {
         ref={audioElement}
       >
         <source
-          src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+          src="/song.mp3"
           type="audio/mpeg"
         />
       </audio>

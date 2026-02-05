@@ -57,7 +57,7 @@ export default function ValentineQuestion({ onYes }: ValentineQuestionProps) {
   }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-8 text-center max-w-md">
+    <div className="flex flex-col items-center justify-center gap-8 text-center max-w-md font-serif">
       {/* Heart decorations */}
       <div className="text-5xl animate-bounce" style={{ animationDelay: "0s" }}>
         💗
